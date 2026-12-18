@@ -157,7 +157,7 @@ Smart city infrastructure needs waste classification at camera speed. Applied Ra
 
 **Decision that mattered:** Completion-only loss masking, so the model learns from the responses rather than from the prompts it is given.
 
-[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/<qlora-repo-name>)
+[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/QLoRA-fine-tuning)
 
 </td>
 <td width="50%" valign="top">
@@ -175,7 +175,7 @@ Smart city infrastructure needs waste classification at camera speed. Applied Ra
 
 **Decision that mattered:** An embedded, disk-based index over a managed service. For this workload the cost saving was large and the latency stayed low.
 
-[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/<rag-repo-name>)
+[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/cost-efficient-rag)
 
 </td>
 </tr>
@@ -195,7 +195,7 @@ Smart city infrastructure needs waste classification at camera speed. Applied Ra
 
 **Decision that mattered:** Treating the judge as a model that needs its own evaluation. Order-swapped runs expose position bias instead of hiding it inside the scores.
 
-[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/<llm-judge-repo-name>)
+[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/llm-as-judge-evaluation-pipeline)
 
 </td>
 <td width="50%" valign="top">
