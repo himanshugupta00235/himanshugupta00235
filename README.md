@@ -19,7 +19,7 @@ B.Tech Computer Science · AI/ML Specialization · Bennett University · **Gradu
 
 <div align="center">
 
-| 📄 2 Published Papers | 💻 350+ DSA Problems | 🎯 94.3% CV Accuracy | 🏆 AIR 57 · NMTSE | 📦 6 Projects Shipped | 🎓 CGPA 8.15 / 10 |
+| 📄 2 Published Papers | 💻 350+ DSA Problems | 🎯 94.3% CV Accuracy | 🏆 AIR 57 · NMTSE | 📦 10+ Projects Shipped | 🎓 CGPA 8.15 / 10 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 
 </div>
@@ -38,7 +38,7 @@ Now learning to build with LLMs, RAG pipelines, and agentic systems — with the
 
 ## Currently Building
 
-> **Document Intelligence Pipeline** · `Active Build · 2025`
+> **Document Intelligence Pipeline** · `Active Build · 2026`
 
 A production-minded RAG system for cross-document question answering over domain-specific corpora.
 
@@ -90,9 +90,11 @@ Smart city infrastructure needs waste classification at camera speed. Applied Ra
 ## Engineering Journey
 
 ```
-2022  ─── CS Foundations
+2022  ─── CS Foundations  ·  B.Tech begins
+      │   └── Bennett University, Greater Noida: B.Tech CSE (AI & ML), Sep 2022 – Jul 2026 · CGPA 8.15
+      │   └── Scholarship recipient · Active member of ATC BU
       │   └── C++, Python · OOP · OS · Computer Networks · DBMS · SDLC
-      │   └── 300+ DSA problems — LeetCode · TUF · GeeksforGeeks
+      │   └── 400+ DSA problems: LeetCode · TUF · GeeksforGeeks
       │   └── Cert: C++ Deep Dive (Udemy, Abdul Bari)
       │   └── Cert: Algorithmic Toolbox (Coursera, UC San Diego)
       │   └── Built: ChatNest (C++ CLI chat app with auth + messaging)
@@ -103,21 +105,35 @@ Smart city infrastructure needs waste classification at camera speed. Applied Ra
       │   └── Batch gradient descent from scratch → R² > 98% on 10,000-record dataset
       │   └── TF-IDF + Logistic Regression spam classifier → 92.8%+ on 5,600 emails, Streamlit-deployed
       │   └── Cert: Supervised ML Classification (IBM, Coursera)
-      │   └── Published: Crop Prediction with XAI (98.64% · SHAP)(Published in 2026)
-      │   └── Published: Waste Management AI (22,500+ images · K-Fold validated) (Published in 2025)
       │
 2024  ─── Deep Learning · Computer Vision · Accessibility AI
       │   └── TensorFlow · Keras · OpenCV · Dlib
-      │   └── Driver Drowsiness Detection — 94.3% accuracy, 15 FPS, Raspberry Pi deployable
+      │   └── Driver Drowsiness Detection: 94.3% accuracy, 15 FPS, Raspberry Pi deployable
       │   └── Multi-indicator fusion (EAR + MAR + Head Pose) → 5.7% false positive rate
-      │   └── Sign Language Converter — Audio/Text ↔ Indian Sign Language (web app)
+      │   └── Sign Language Converter: Audio/Text ↔ Indian Sign Language (web app)
       │   └── Flask + Streamlit deployment experience
       │
-2025  ─── Generative AI & Agentic Systems  ◄─── Active
-            └── FastAPI · LangChain · ChromaDB · FAISS
-            └── RAG Architecture · Hybrid Retrieval · Embedding Models
-            └── LangGraph · AI Agents (next)
-            └── Building: Document Intelligence Pipeline
+2025  ─── Generative AI, Agentic Systems & Research Publications
+      │   └── FastAPI · LangChain · ChromaDB · FAISS
+      │   └── RAG Architecture · Hybrid Retrieval · Embedding Models
+      │   └── LangGraph · AI Agents (next)
+      │   └── Building: Document Intelligence Pipeline
+      │   └── Published (IEEE MoSICom 2025): explainable LightGBM crop prediction
+      │   │       98.64% accuracy · SHAP
+      │   └── Published (Taylor & Francis / CRC Press, book chapter): ML-based solid-waste forecasting
+      │           R² = 0.894 · 22,500+ images · K-Fold validated
+      │
+2026  ─── Graduation · Industry Experience · Production GenAI  ◄─── Active
+      │   └── Jul 2026: B.Tech CSE (AI & ML) completed, CGPA 8.15
+      │   └── Sep – Nov 2026: Software Developer Engineer Intern, DevInDays (Delhi)
+      │   │     └── RAG pipeline (LangChain · Gemini Embeddings · ChromaDB) across 500+ documents
+      │   │     └── Integrated Gemini, GPT & Llama APIs across 4 product modules
+      │   │     │     → 30% faster responses via caching, retries & fallbacks
+      │   │     └── 20+ production Flutter screens for 1,000+ users
+      │   │     └── Fixed 40+ bugs across 2 live apps
+      │   └── Present: AI/ML & GenAI Engineer
+      │         └── 4 end-to-end AI/ML systems
+      │         └── QLoRA fine-tuning · cost-efficient RAG · automated LLM evaluation
 ```
 
 ---
@@ -128,34 +144,72 @@ Smart city infrastructure needs waste classification at camera speed. Applied Ra
 <tr>
 <td width="50%" valign="top">
 
-### Real-Time Driver Drowsiness Detection
-`Computer Vision` `Safety-Critical AI` `Edge Deployment`
+### QLoRA Fine-Tuning Pipeline for Qwen2.5
+`LLM Fine-Tuning` `QLoRA` `PEFT` `PyTorch`
 
-**The problem:** Single-metric systems (PERCLOS alone) generate false positives that drivers begin ignoring — eliminating the safety benefit entirely.
+**The problem:** Fine-tuning a 3B-parameter LLM normally demands GPU memory most developers don't have, and ad-hoc training scripts hide data and loss-masking mistakes that quietly hurt quality.
 
-**The approach:** Multi-indicator AND logic: Eye Aspect Ratio (EAR) + Mouth Aspect Ratio (MAR) + Head Pose Estimation via Dlib's 68-point facial landmark model. Alert triggers only when multiple thresholds breach simultaneously, drastically cutting spurious alerts.
+**The approach:** Qwen2.5-3B-Instruct with 4-bit NF4 quantization and rank-64 LoRA adapters, training only 27.8M parameters (0.9% of the 3.08B base). Completion-only loss masking, automated deduplication, stratified splitting, and hardware-aware fallback to the 0.5B model on CPU-only systems. A Streamlit dashboard covers training and evaluation analytics.
 
-**Stack:** `Python` `OpenCV` `Dlib` `NumPy` `Flask`
+**Stack:** `Python` `PyTorch` `PEFT` `Hugging Face` `Streamlit`
 
-**Results:** 94.3% detection accuracy · 5.7% false positive rate · 15 FPS real-time · Raspberry Pi deployable
+**Results:** 0.379 validation loss · 1.46 perplexity · 45.2 tokens/sec inference · 56.4MB adapter
 
-**Decision that mattered:** AND logic over OR logic for multi-signal fusion. OR catches everything but cries wolf constantly. AND preserves trust in the alert system.
+**Decision that mattered:** Completion-only loss masking, so the model learns from the responses rather than from the prompts it is given.
 
-[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/Real-Time-Driver-Drowsiness-Detection-System-By-Himanshu)
+[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/<qlora-repo-name>)
 
 </td>
 <td width="50%" valign="top">
 
-### Crop Prediction with Explainable AI *(Published)*
+### Cost-Efficient RAG QA Service
+`RAG` `Vector Search` `FastAPI` `Cost Engineering`
+
+**The problem:** Managed vector databases make small RAG services expensive to run, even though most of them don't need that infrastructure.
+
+**The approach:** Serverless RAG pipeline on embedded LanceDB with disk-based IVF-PQ indexing instead of a managed vector DB. Hash-based deduplication, recursive chunking, Gemini embeddings, and citation-grounded answer generation with Gemini 2.5 Flash, served through FastAPI.
+
+**Stack:** `Python` `FastAPI` `LanceDB` `Gemini API`
+
+**Results:** Storage benchmarked 250x to 1,400x cheaper than Pinecone at scale · ~125ms query latency · ~8ms retrieval
+
+**Decision that mattered:** An embedded, disk-based index over a managed service. For this workload the cost saving was large and the latency stayed low.
+
+[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/<rag-repo-name>)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### LLM-as-Judge Evaluation Pipeline
+`LLM Evaluation` `CLI Tooling` `Bias Mitigation`
+
+**The problem:** Judging LLM output by hand doesn't scale, and naive LLM judges are biased in ways that quietly skew model comparisons.
+
+**The approach:** A CLI framework for reference-based grading and pairwise A/B model comparison, with no human raters needed. It mitigates 5 categories of judge bias (position, verbosity, self-enhancement, sycophancy, score clustering) using order-swapped evaluation and calibration anchors.
+
+**Stack:** `Python` `Typer` `OpenAI-compatible APIs`
+
+**Results:** Automated quality assessment for model outputs · 5 bias categories explicitly addressed
+
+**Decision that mattered:** Treating the judge as a model that needs its own evaluation. Order-swapped runs expose position bias instead of hiding it inside the scores.
+
+[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/<llm-judge-repo-name>)
+
+</td>
+<td width="50%" valign="top">
+
+### Crop Prediction with Explainable AI *(Published, IEEE)*
 `XAI` `LightGBM` `SHAP` `Agricultural ML`
 
-**The problem:** Accurate crop prediction models fail in the field because domain experts — farmers — won't act on predictions they can't interrogate or challenge.
+**The problem:** Accurate crop prediction models fail in the field because domain experts, such as farmers, won't act on predictions they can't interrogate or challenge.
 
-**The approach:** LightGBM classification on SMOTE-balanced SF24 dataset (4,800 records, 28 features) → SHAP post-hoc explainability for both global feature importance and per-prediction attribution. Each prediction ships with a reason a non-technical user can evaluate.
+**The approach:** LightGBM classification on the SMOTE-balanced SF24 dataset (4,800 records, 28 features), with SHAP post-hoc explainability for both global feature importance and per-prediction attribution. Each prediction ships with a reason a non-technical user can evaluate.
 
 **Stack:** `Python` `LightGBM` `SHAP` `SMOTE` `Scikit-Learn`
 
-**Results:** 98.64% accuracy · Peer-reviewed and published · Actionable explanations for non-ML users
+**Results:** 98.64% accuracy · 98.77% precision · 98.64% recall · Outperformed ResNet, CNN, and Logistic Regression baselines · Presented at IEEE MoSICom 2025, Dubai
 
 **Decision that mattered:** SHAP post-hoc over an inherently interpretable model preserved accuracy while adding trust. The explainability-accuracy tradeoff was a choice, not a constraint.
 
@@ -163,62 +217,7 @@ Smart city infrastructure needs waste classification at camera speed. Applied Ra
 
 </td>
 </tr>
-<tr>
-<td width="50%" valign="top">
-
-### Gradient Descent from Scratch
-`ML Fundamentals` `Optimization` `NumPy`
-
-**The problem:** Most engineers know how to call `model.fit()`. Fewer understand what happens at each iteration — which means they can't debug it when it fails.
-
-**The approach:** Full pipeline without sklearn optimization: feature normalization → custom batch gradient descent (10,000 iterations, manually tracked) → loss curve visualization → residual analysis for model validation.
-
-**Stack:** `Python` `NumPy` `Matplotlib` `Pandas`
-
-**Results:** R² > 98% on 10,000-record dataset · Internalized understanding of optimization mechanics
-
-**Decision that mattered:** Implementing feature normalization manually revealed why gradient descent diverges when features are on different scales — a step sklearn silently handles but that breaks without it.
-
-[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/Predictive-Regression-Modeling-with-Gradient-Descent-)
-
-</td>
-<td width="50%" valign="top">
-
-### Sign Language Converter (Audio/Text ↔ ISL)
-`Accessibility AI` `Computer Vision` `NLP`
-
-**The problem:** Communication tools for deaf and hard-of-hearing communities are severely under-resourced in Indian Sign Language compared to ASL or English-language systems.
-
-**The approach:** Web application converting audio and text input to ISL gesture sequences with bidirectional support — both hearing-to-signing and signing-to-text pathways.
-
-**Stack:** `Python` `Computer Vision` `NLP` `Web App`
-
-**Results:** Functional bidirectional ISL converter · Addresses a high-impact accessibility gap where prior art in Indian language sign systems is minimal
-
-**Why this project:** AI's highest-leverage use cases are often in domains where the market is small but the need is acute and systematically underserved.
-
-[![Code →](https://img.shields.io/badge/View%20Code-%23181717?style=flat-square&logo=github&logoColor=white)](https://github.com/himanshugupta00235/Real-time-audio-text-to-Indian-sign-language-and-vice-versa-converter)
-
-</td>
-</tr>
 </table>
-
-<details>
-<summary><b>+ 2 more projects (ChatNest · Spam Classifier)</b></summary>
-
-<br>
-
-**ChatNest — C++ CLI Chat Application** · `C++` `STL` `Data Structures`
-Real-time command-line chat system built entirely in C++ with STL containers. User registration, authentication, friend management, and messaging without external networking libraries. Forced every architectural decision into the open.
-→ [Repository](https://github.com/himanshugupta00235/Chatting-Based-Application-using-Cpp-Data-Structure)
-
-<br>
-
-**Spam Message / Email Classifier** · `NLP` `Scikit-Learn` `Streamlit`
-TF-IDF → StandardScaler → Logistic Regression → Streamlit web app with pickle-based model serving. 92.8%+ accuracy on 5,600 emails. A clean, production-ready sklearn pipeline from preprocessing to live inference.
-→ [Repository](https://github.com/himanshugupta00235/Spam-Message-Email-Identifier-By-Himanshu)
-
-</details>
 
 ---
 
@@ -288,14 +287,13 @@ Two peer-reviewed papers before my final year. Research discipline changes how y
 
 | Stage | Status | Proof |
 |---|:---:|---|
-| CS Foundations + DSA | ✅ | 300+ problems · C++ & algorithms certifications · AIR 57 NMTSE |
-| Classical Machine Learning | ✅ | 3 ML projects · custom gradient descent · sklearn pipelines in production |
-| Deep Learning + Computer Vision | ✅ | Drowsiness detection at 94.3% · Sign language converter · TF + OpenCV |
-| Applied Research | ✅ | 2 peer-reviewed papers published · SHAP / XAI · ensemble methods |
-| Generative AI / RAG Systems | 🔄 | Document Intelligence Pipeline in progress · LangChain + ChromaDB |
-| Agentic AI Engineering | ⏳ | LangGraph · multi-agent coordination · tool use · memory systems |
-| Production AI Systems | 🎯 | MLOps · inference optimization · monitoring · scalable pipelines |
-
+| CS Foundations + DSA | ✅ | 400+ problems · C++ & algorithms certifications · AIR 57 NMTSE |
+| Classical Machine Learning | ✅ | Custom gradient descent · sklearn pipelines · LightGBM / XGBoost · spam classifier in production |
+| Deep Learning + Computer Vision | ✅ | Drowsiness detection at 94.3% · Sign language converter · TF + OpenCV · DeepLearning.AI certifications |
+| Applied Research | ✅ | 2 peer-reviewed papers published (IEEE, Taylor & Francis) · SHAP / XAI · ensemble methods |
+| Generative AI / RAG Systems | ✅ | RAG pipeline over 500+ docs at DevInDays · Cost-efficient RAG on LanceDB · QLoRA fine-tuning of Qwen2.5 · LLM-as-Judge evaluation |
+| Agentic AI Engineering | ✅ | Multi-provider LLM orchestration (Gemini, GPT, Llama) with retries and fallbacks · <add your agent / LangGraph project> |
+| Production AI Systems | ✅ | 30% faster responses via caching, retries and fallbacks · FastAPI serving · ~125ms query latency · 20+ production screens for 1,000+ users |
 ---
 
 ## Learning in Public
